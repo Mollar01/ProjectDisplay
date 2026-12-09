@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>个人履历</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', '"Noto Sans SC"', '"PingFang SC"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      /* Swiss Poster Warm Cream Paper + Curated Earth/Cobalt Palette */
+      --bg-page: #f2ece1;
+      --bg-surface: #faf7f0;
+      --bg-elevated: #e8e0d2;
+      --border-line: rgba(23, 24, 28, 0.11);
+      --border-hover: rgba(43, 76, 155, 0.42);
+      --text-primary: #17181c;
+      --text-secondary: #3f424d;
+      --text-muted: #6e707a;
+
+      /* Curated 4-Color Poster System (Light) */
+      --p-cobalt: #2b4c9b;
+      --p-sage: #2a6f5e;
+      --p-terra: #c85a32;
+      --p-ochre: #b8862d;
+      --accent-ink: #ffffff;
+
+      --spot-glow: rgba(43, 76, 155, 0.08);
+      --canvas-dot: rgba(23, 24, 28, 0.22);
+      --canvas-active: rgba(43, 76, 155, 0.85);
+      --canvas-line: rgba(43, 76, 155, 0.28);
+    }
+
+    html.dark {
+      /* Deep Midnight Ink + Curated Periwinkle / Seafoam / Terracotta Sand / Sage */
+      --bg-page: #0b0f19;
+      --bg-surface: #121826;
+      --bg-elevated: #192133;
+      --border-line: rgba(243, 239, 230, 0.09);
+      --border-hover: rgba(118, 146, 255, 0.45);
+      --text-primary: #f3efe6;
+      --text-secondary: #c4c8d4;
+      --text-muted: #848b9c;
+
+      /* Curated 4-Color Poster System (Dark) */
+      --p-cobalt: #7692ff;
+      --p-sage: #5bc0be;
+      --p-terra: #d99b7f;
+      --p-ochre: #8bbb92;
+      --accent-ink: #0b0f19;
+
+      --spot-glow: rgba(118, 146, 255, 0.11);
+      --canvas-dot: rgba(243, 239, 230, 0.24);
+      --canvas-active: rgba(91, 192, 190, 0.90);
+      --canvas-line: rgba(118, 146, 255, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Fixed Top Dock */
+    .fixed-dock {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg-page) 82%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-line);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Swiss Poster Card Surface */
+    .poster-card {
+      background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-line);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    }
+
+    .poster-card.has-ribbon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 140px;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--ribbon-color) 82%, transparent) 0%,
+        color-mix(in srgb, var(--ribbon-color) 64%, transparent) 14%,
+        color-mix(in srgb, var(--ribbon-color) 44%, transparent) 30%,
+        color-mix(in srgb, var(--ribbon-color) 26%, transparent) 48%,
+        color-mix(in srgb, var(--ribbon-color) 12%, transparent) 66%,
+        color-mix(in srgb, var(--ribbon-color) 4%, transparent) 84%,
+        color-mix(in srgb, var(--ribbon-color) 0%, transparent) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .poster-card.has-ribbon > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(460px circle at var(--mx, -999px) var(--my, -999px), var(--spot-glow), transparent 45%);
+      pointer-events: none;
+    }
+
+    .poster-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.14);
+    }
+
+    html.dark .poster-card:hover {
+      box-shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Localized Bauhaus Poster Puzzle Tiles */
+    .bauhaus-tile {
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+      transform-origin: center;
+    }
+    .bauhaus-tile:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Neutral clean tech token highlight (no rainbow text clutter) */
+    .token-hl {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.9em;
+      padding: 0.08em 0.42em;
+      border-radius: 0.35rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .token-hl.matched {
+      background-color: color-mix(in srgb, var(--p-cobalt) 14%, transparent);
+      border-color: var(--p-cobalt);
+      color: var(--p-cobalt);
+    }
+
+    /* Directional reveal animation: always slides toward viewport center (±80px) with progressive opacity */
+    .reveal {
+      --reveal-y: 80px;
+      opacity: 0;
+      transform: translateY(var(--reveal-y));
+      transition: opacity 0.85s ease-out, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #ambient-canvas { display: none; }
+    }
+
+    #scroll-bar {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Hide orrery in portrait orientation */
+    @media (orientation: portrait) {
+      #orrery-container {
+        display: none !important;
+      }
+      #hero-text-col {
+        grid-column: span 12 / span 12 !important;
+      }
+    }
+
+    /* Print A4 Sheet */
+    #print-sheet-wrapper {
+      display: none;
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @media print {
+      body > *:not(#print-sheet-wrapper) {
+        display: none !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #print-sheet-wrapper {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+      }
+      .a4-paper {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col selection:bg-indigo-500/25">
+
+  <!-- Full-Viewport Interactive Background Canvas (Constellation / Matrix with cursor illumination) -->
+  <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Top Scroll Progress (4-color Swiss poster gradient) -->
+  <div id="scroll-bar" class="fixed top-0 left-0 right-0 h-[2.5px] z-50 pointer-events-none" style="background: linear-gradient(90deg, var(--p-cobalt), var(--p-sage), var(--p-terra), var(--p-ochre));"></div>
+
+  <!-- Fixed Top Dock -->
+  <header class="fixed-dock">
+    <div class="max-w-5xl mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <nav class="flex items-center gap-0.5 sm:gap-1 text-[13px] sm:text-[14.5px] font-medium text-[var(--text-secondary)]">
+        <a href="#about" class="px-2 sm:px-3.5 py-1.5 sm:-ml-3.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap">个人简介</a>
+        <a href="#skills" class="px-2 sm:px-3.5 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap">核心能力</a>
+        <a href="#contact" class="px-2 sm:px-3.5 py-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap">联系方式</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Shown only when opened directly via file:// -->
+        <label id="local-sync-label" class="hidden cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border border-[var(--p-cobalt)] bg-[var(--bg-surface)] text-[var(--p-cobalt)] hover:opacity-85 transition-opacity min-h-[36px]">
+          <i data-lucide="folder-sync" class="w-3.5 h-3.5"></i>
+          <span>载入本地文件</span>
+          <input id="local-file-input" type="file" multiple accept=".json,.txt" class="hidden" />
+        </label>
+
+        <!-- Background Style Switcher (5 Modes) -->
+        <button id="bg-style-btn" type="button" aria-label="切换背景样式" class="w-9 h-9 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] flex items-center justify-center transition-all">
+          <i id="bg-icon-constellation" data-lucide="sparkles" class="w-4 h-4 hidden"></i>
+          <i id="bg-icon-matrix" data-lucide="grid-3x3" class="w-4 h-4 hidden"></i>
+          <i id="bg-icon-flow" data-lucide="waves" class="w-4 h-4 hidden"></i>
+          <i id="bg-icon-hexgrid" data-lucide="hexagon" class="w-4 h-4 hidden"></i>
+        </button>
+
+        <button id="cmd-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] font-mono border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all min-h-[36px]">
+          <i data-lucide="command" class="w-3.5 h-3.5"></i>
+          <span>⌘K</span>
+        </button>
+
+        <button id="pdf-preview-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13.5px] font-medium border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] transition-all min-h-[36px]">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-[var(--p-cobalt)]"></i>
+          <span class="hidden sm:inline">导出 PDF</span>
+        </button>
+
+        <button id="theme-btn" type="button" aria-label="切换明暗主题" class="w-9 h-9 rounded-lg border border-[var(--border-line)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-hover)] flex items-center justify-center transition-all">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 pt-28 sm:pt-32 pb-16 space-y-12 sm:space-y-14">
+
+    <!-- HERO SECTION + BORDERLESS INTERACTIVE MINI ORRERY -->
+    <section class="reveal grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div id="hero-text-col" class="md:col-span-8 space-y-5">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <h1 id="hero-name" class="font-display font-bold tracking-tight text-[var(--text-primary)] leading-[1.08]" style="font-size: clamp(2.5rem, 5vw, 3.8rem);">
+            XXX
+          </h1>
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full border border-[var(--border-line)] bg-[var(--bg-surface)] text-[13.5px] font-mono text-[var(--text-secondary)]">
+            .NET / C# · 桌面与游戏开发
+          </span>
+        </div>
+
+        <p id="hero-summary" class="text-[17px] sm:text-[18.5px] leading-[1.68] text-[var(--text-secondary)] max-w-2xl">
+          <!-- Dynamically populated -->
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="copy-phone-btn" type="button" class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] hover:border-[var(--p-cobalt)] text-[15px] font-medium transition-all active:scale-[0.98]">
+            <i data-lucide="phone" class="w-4 h-4 text-[var(--p-cobalt)]"></i>
+            <span id="hero-phone" class="font-mono">12345678901</span>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors"></i>
+          </button>
+
+          <button id="copy-email-btn" type="button" class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-[var(--border-line)] bg-[var(--bg-surface)] hover:border-[var(--p-sage)] text-[15px] font-medium transition-all active:scale-[0.98]">
+            <i data-lucide="mail" class="w-4 h-4 text-[var(--p-sage)]"></i>
+            <span id="hero-email" class="font-mono">example@gmail.com</span>
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Borderless Interactive Mini Celestial Model (Oversized canvas prevents zoom clipping) -->
+      <div id="orrery-container" class="md:col-span-4 flex items-center justify-center md:justify-end">
+        <div class="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] overflow-visible">
+          <canvas id="orrery-canvas" width="440" height="440" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] h-[440px] select-none touch-none"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / 个人简介 -->
+    <section id="about" class="reveal scroll-mt-24 space-y-4">
+      <div class="relative flex items-end justify-between border-b border-[var(--border-line)] pb-3">
+        <div class="flex items-baseline gap-3">
+          <span class="px-2 py-0.5 rounded-md font-mono text-[13px] font-semibold border" style="background: color-mix(in srgb, var(--p-terra) 14%, transparent); border-color: color-mix(in srgb, var(--p-terra) 36%, transparent); color: var(--p-terra);">01</span>
+          <h2 class="font-display text-xl sm:text-[22px] font-bold tracking-tight">个人简介</h2>
+          <span class="font-mono text-[11.5px] tracking-widest text-[var(--text-muted)] hidden sm:inline">PROFILE</span>
+        </div>
+        <span class="absolute bottom-[-1px] left-0 h-[2px] w-14 rounded-full" style="background: var(--p-terra);"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-8 poster-card has-ribbon rounded-2xl p-6 sm:p-8 flex flex-col justify-center" style="--ribbon-color: var(--p-terra);">
+          <p id="about-text" class="text-[17px] sm:text-[18px] leading-[1.72] text-[var(--text-primary)]">
+            <!-- Dynamically populated -->
+          </p>
+        </div>
+
+        <div class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4">
+          <div class="poster-card has-ribbon rounded-2xl p-6 sm:px-8 sm:py-5 flex flex-col justify-center" style="--ribbon-color: var(--p-sage);">
+            <span class="font-sans text-[15px] font-semibold tracking-wide text-[var(--text-primary)]/85">开发经验</span>
+            <div class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--p-sage);">2 年</div>
+            <p class="mt-1 text-[14px] text-[var(--text-secondary)]">.NET 桌面全栈方向</p>
+          </div>
+          <div class="poster-card has-ribbon rounded-2xl p-6 sm:px-8 sm:py-5 flex flex-col justify-center" style="--ribbon-color: var(--p-cobalt);">
+            <span class="font-sans text-[15px] font-semibold tracking-wide text-[var(--text-primary)]/85">技术跟进</span>
+            <div class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight" style="color: var(--p-cobalt);">.NET 11</div>
+            <p class="mt-1 text-[14px] text-[var(--text-secondary)]">持续跟进最新稳定特性</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / 核心能力 -->
+    <section id="skills" class="reveal scroll-mt-24 space-y-4">
+      <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-line)] pb-3">
+        <div class="flex items-baseline gap-3">
+          <span class="px-2 py-0.5 rounded-md font-mono text-[13px] font-semibold border" style="background: color-mix(in srgb, var(--p-sage) 14%, transparent); border-color: color-mix(in srgb, var(--p-sage) 36%, transparent); color: var(--p-sage);">02</span>
+          <h2 class="font-display text-xl sm:text-[22px] font-bold tracking-tight">核心能力</h2>
+          <span class="font-mono text-[11.5px] tracking-widest text-[var(--text-muted)] hidden sm:inline">CAPABILITIES</span>
+        </div>
+        <span class="hidden sm:block absolute bottom-[-1px] left-0 h-[2px] w-14 rounded-full" style="background: var(--p-sage);"></span>
+
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="skill-search" type="text" placeholder="筛选技术关键词…" class="w-full pl-9 pr-8 py-2 rounded-xl text-[14.5px] bg-[var(--bg-surface)] border border-[var(--border-line)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--p-sage)] transition-colors" />
+          <button id="clear-filter-btn" type="button" aria-label="清空筛选" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Dynamic Tag Filter Bar -->
+      <div id="inline-tag-bar" class="flex flex-wrap gap-2">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="poster-card has-ribbon rounded-2xl divide-y divide-[var(--border-line)]" style="--ribbon-color: var(--p-sage);">
+        <div id="skills-list" class="divide-y divide-[var(--border-line)]">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="skills-empty" class="hidden py-8 text-center text-[15px] text-[var(--text-muted)]">
+          没有匹配该关键词的条目，点击 <button id="reset-empty-btn" type="button" class="text-[var(--p-cobalt)] underline">显示全部</button>。
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / 联系方式 -->
+    <section id="contact" class="reveal scroll-mt-24 space-y-4">
+      <div class="relative flex items-end justify-between border-b border-[var(--border-line)] pb-3">
+        <div class="flex items-baseline gap-3">
+          <span class="px-2 py-0.5 rounded-md font-mono text-[13px] font-semibold border" style="background: color-mix(in srgb, var(--p-ochre) 14%, transparent); border-color: color-mix(in srgb, var(--p-ochre) 36%, transparent); color: var(--p-ochre);">03</span>
+          <h2 class="font-display text-xl sm:text-[22px] font-bold tracking-tight">联系方式</h2>
+          <span class="font-mono text-[11.5px] tracking-widest text-[var(--text-muted)] hidden sm:inline">CONTACT</span>
+        </div>
+        <span class="absolute bottom-[-1px] left-0 h-[2px] w-14 rounded-full" style="background: var(--p-ochre);"></span>
+      </div>
+
+      <div class="poster-card has-ribbon rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6" style="--ribbon-color: var(--p-ochre);">
+        <div>
+          <p class="text-[17px] sm:text-[18px] leading-[1.72] text-[var(--text-primary)]">欢迎技术交流与工程合作，点击<span class="hidden sm:inline">右侧</span><span class="sm:hidden">下方</span>按钮一键复制或发送邮件。</p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-2.5 shrink-0">
+          <div class="flex flex-wrap gap-2.5">
+            <button id="contact-phone-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-line)] hover:border-[var(--p-cobalt)] text-[15px] font-medium transition-all active:scale-[0.98]">
+              <i data-lucide="phone" class="w-4 h-4 text-[var(--p-cobalt)]"></i>
+              <span id="contact-phone-text" class="font-mono">12345678901</span>
+            </button>
+            <a id="mailto-link" href="mailto:example@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[var(--accent-ink)] text-[15px] font-medium hover:opacity-90 transition-all active:scale-[0.98]" style="background: var(--p-cobalt);">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>发送邮件</span>
+            </a>
+          </div>
+          <button id="copy-all-btn" type="button" class="text-[13.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+            <span>一键复制全部联系信息</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-[var(--border-line)] py-6 text-[14px] text-[var(--text-muted)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span id="footer-identity">XXX · 个人履历</span>
+      <span class="font-mono text-xs">Personal Resume</span>
+    </div>
+  </footer>
+
+  <!-- Command Palette (⌘K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/50 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hover)] shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-line)]">
+        <i data-lucide="terminal" class="w-4 h-4 text-[var(--p-cobalt)]"></i>
+        <input id="cmd-input" type="text" placeholder="输入指令或跳转区域…" class="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none" />
+        <button id="cmd-close" type="button" class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)]">ESC</button>
+      </div>
+      <div class="p-2 max-h-72 overflow-y-auto space-y-1 text-sm">
+        <button type="button" data-cmd="jump-about" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>跳转至：个人简介</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/i</span>
+        </button>
+        <button type="button" data-cmd="jump-skills" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>跳转至：核心能力</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/s</span>
+        </button>
+        <button type="button" data-cmd="jump-contact" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>跳转至：联系方式</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/c</span>
+        </button>
+        <button type="button" data-cmd="toggle-bg" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>切换背景样式</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/b</span>
+        </button>
+        <button type="button" data-cmd="toggle-theme" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>切换深色/浅色主题</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/t</span>
+        </button>
+        <button type="button" data-cmd="export-pdf" class="cmd-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-left transition-colors">
+          <span>预览并导出 A4 PDF 履历</span><span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-line)] text-[var(--text-secondary)]">/p</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-Column Modern A4 PDF Preview Modal -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 flex flex-col bg-black/75 backdrop-blur-sm">
+    <div class="flex items-center justify-between px-4 sm:px-8 py-3.5 bg-[var(--bg-surface)] border-b border-[var(--border-line)]">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs px-2.5 py-1 rounded-md font-semibold text-white" style="background: var(--p-cobalt);">A4 简历排版预览</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="do-print-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[var(--accent-ink)] text-sm font-medium hover:opacity-90 transition-opacity" style="background: var(--p-cobalt);">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>打印 / 另存为 PDF</span>
+        </button>
+        <button id="close-pdf-modal" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-line)] text-sm font-medium hover:border-[var(--border-hover)]">
+          关闭
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center">
+      <div id="pdf-preview-mount" class="w-full max-w-[210mm]"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Sheet -->
+  <div id="print-sheet-wrapper"></div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-4 py-2.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-page)] text-[14px] font-medium shadow-xl flex items-center gap-2 transition-all duration-300">
+    <i data-lucide="check" class="w-4 h-4"></i>
+    <span id="toast-text">已复制</span>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      info: {
+        Name: "XXX",
+        Phone: "12345678901",
+        "E-mail": "example@gmail.com"
+      },
+      introduction: "热衷于.NET / C#相关技术，习惯对日常接触的软件功能进行技术分析，并构建实际项目进行验证或进行相关的了解和学习。对行业发展具备理性认知，希望在真实工程环境中持续提升技术深度与工程能力",
+      skillsRaw: `• 2年开发经验，熟练掌握 C# 高级编程，熟悉 .NET 方向桌面全栈开发(WPF，ASP .NET Core，EF Core，Godot等)，持续跟进 .NET 最新稳定版特性(.NET 10);
+• 熟练使用 Visual Studio 和 LinqPad 进行开发及调试，熟悉基于 Roslyn 的分析器开发，具备工程标准的代码规范与结构意识;
+• 具备良好的工程化开发能力，熟悉主流架构设计(MVC, MVVM)，熟悉模块划分、依赖注入(DI)及常见设计模式，在项目中实现基础架构设计与优化;
+• 熟悉 Linux(Debian) 部署 PostgreSQL 及基本使用，具备基础数据建模与远程数据访问开发经验;
+• 了解常用数据结构与基础算法，并在实际编码中进行应用;
+• 了解 Avalonia，Blazor，Silk .NET 等相关应用;
+• 熟悉 Git 基本协作流程，具备版本管理意识;
+• 具备一定的英语读写能力，可独立查阅英文技术文档`
+    };
+
+    const state = {
+      info: { ...FALLBACK_DATA.info },
+      introduction: FALLBACK_DATA.introduction,
+      skills: [],
+      tags: [],
+      activeFilter: ''
+    };
+
+    function parseSkills(raw) {
+      return raw
+        .split(/\r?\n/)
+        .map(line => line.replace(/^[\s•\-\*·]+/, '').replace(/[;；]\s*$/, '').trim())
+        .filter(Boolean);
+    }
+
+    function extractTechTags(skillsList) {
+      const joined = skillsList.join(' ');
+      const regex = /(?:ASP\s*\.NET\s*Core|EF\s*Core|Silk\s*\.NET|Visual\s*Studio|\.NET\s*\d+|C#|WPF|Godot|LinqPad|Roslyn|MVVM|MVC|DI|Linux|Debian|PostgreSQL|Avalonia|Blazor|Git)/gi;
+      const matches = joined.match(regex) || [];
+      const seen = new Map();
+      matches.forEach(m => {
+        const normalized = m.replace(/\s+/g, ' ').replace(/\.NET/i, '.NET').trim();
+        const key = normalized.toLowerCase();
+        if (!seen.has(key)) seen.set(key, normalized);
+      });
+      return Array.from(seen.values());
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightTokens(text, filterQuery) {
+      let safe = esc(text);
+      const tokens = [...state.tags].sort((a, b) => b.length - a.length);
+      if (tokens.length === 0) return safe;
+      const pattern = new RegExp(`(${tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+      return safe.replace(pattern, match => {
+        const isMatched = filterQuery && match.toLowerCase().includes(filterQuery.toLowerCase());
+        return `<span class="token-hl ${isMatched ? 'matched' : ''}">${match}</span>`;
+      });
+    }
+
+    function renderAll() {
+      const name = state.info.Name || state.info.name || 'XXX';
+      const phone = String(state.info.Phone || state.info.phone || '');
+      const email = state.info['E-mail'] || state.info.email || state.info.Email || '';
+      const heroLead = state.info.Title || state.info.title || state.skills[0] || state.introduction;
+
+      document.title = `${name} — 个人履历`;
+      document.getElementById('hero-name').textContent = name;
+      document.getElementById('hero-summary').textContent = heroLead;
+      document.getElementById('about-text').textContent = state.introduction;
+      document.getElementById('hero-phone').textContent = phone;
+      document.getElementById('contact-phone-text').textContent = phone;
+      document.getElementById('hero-email').textContent = email;
+      document.getElementById('mailto-link').href = `mailto:${email}`;
+      document.getElementById('footer-identity').textContent = `${name} · 个人履历`;
+
+      renderInlineTags();
+      renderSkillsList();
+      renderPrintSheet(name, phone, email);
+    }
+
+    function renderInlineTags() {
+      const bar = document.getElementById('inline-tag-bar');
+      const allBtn = `<button type="button" data-tag="" class="tag-chip px-3 py-1 rounded-lg text-[13.5px] font-mono border transition-all cursor-pointer ${
+        !state.activeFilter
+          ? 'bg-[var(--p-cobalt)] text-[var(--accent-ink)] border-transparent font-medium'
+          : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]'
+      }">全部</button>`;
+
+      const chips = state.tags.map(tag => {
+        const active = state.activeFilter.toLowerCase() === tag.toLowerCase();
+        return `<button type="button" data-tag="${esc(tag)}" class="tag-chip px-3 py-1 rounded-lg text-[13.5px] font-mono border transition-all cursor-pointer ${
+          active
+            ? 'bg-[var(--p-cobalt)] text-[var(--accent-ink)] border-transparent font-medium'
+            : 'bg-[var(--bg-surface)] border-[var(--border-line)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]'
+        }">${esc(tag)}</button>`;
+      }).join('');
+
+      bar.innerHTML = allBtn + chips;
+
+      bar.querySelectorAll('.tag-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-tag');
+          const searchEl = document.getElementById('skill-search');
+          if (!val || state.activeFilter.toLowerCase() === val.toLowerCase()) {
+            state.activeFilter = '';
+            searchEl.value = '';
+          } else {
+            state.activeFilter = val;
+            searchEl.value = val;
+          }
+          syncFilterUI();
+        });
+      });
+    }
+
+    function renderSkillsList() {
+      const listEl = document.getElementById('skills-list');
+      const emptyEl = document.getElementById('skills-empty');
+      const q = state.activeFilter.trim().toLowerCase();
+      const filtered = state.skills
+        .map((text, idx) => ({ text, num: String(idx + 1).padStart(2, '0') }))
+        .filter(item => !q || item.text.toLowerCase().includes(q));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(item => `
+        <div class="p-4 sm:px-6 sm:py-4.5 flex items-start gap-4 sm:gap-5 hover:bg-[var(--bg-elevated)]/35 transition-colors">
+          <span class="font-mono text-[13.5px] font-semibold pt-1 select-none" style="color: var(--p-terra);">${item.num}</span>
+          <p class="text-[16.5px] sm:text-[17px] leading-[1.68] text-[var(--text-primary)]/90">
+            ${highlightTokens(item.text, state.activeFilter)}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function syncFilterUI() {
+      const clearBtn = document.getElementById('clear-filter-btn');
+      if (state.activeFilter.trim()) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderInlineTags();
+      renderSkillsList();
+    }
+
+    function buildA4Markup(name, phone, email) {
+      const tagPills = state.tags.map(t => `
+        <span style="display:inline-block; margin: 0 5px 6px 0; padding: 3px 8px; border-radius: 4px; background: #e8ecf4; color: #17181c; font-size: 8.5pt; font-family: 'JetBrains Mono', monospace; font-weight: 500;">${esc(t)}</span>
+      `).join('');
+
+      const skillsHtml = state.skills.map((s, idx) => `
+        <div style="display:flex; align-items:flex-start; gap: 10px; margin-bottom: 10px;">
+          <span style="font-family:'JetBrains Mono', monospace; font-size: 9pt; font-weight: 700; color: #2b4c9b; padding-top: 2px;">${String(idx + 1).padStart(2, '0')}</span>
+          <div style="font-size: 10pt; line-height: 1.62; color: #2d313b;">${esc(s)}</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="a4-paper" style="background:#ffffff; color:#17181c; border-radius: 8px; overflow:hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.4); font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif; display:flex; flex-direction:column;">
+          <div style="background: #17181c; color:#f2ece1; padding: 26px 32px; display:flex; justify-content:space-between; align-items:center; border-bottom: 4px solid #2b4c9b;">
+            <div>
+              <h1 style="margin:0; font-size: 25pt; font-weight: 700; letter-spacing: -0.02em; color:#ffffff;">${esc(name)}</h1>
+              <div style="margin-top: 5px; font-size: 10.5pt; color: #cbd5e1; font-weight: 500;">.NET / C# 全栈开发工程师 · 桌面与游戏开发</div>
+            </div>
+            <div style="text-align:right; font-size: 9.5pt; color:#cbd5e1; line-height: 1.75; font-family:'JetBrains Mono', monospace;">
+              <div>TEL · ${esc(phone)}</div>
+              <div>MAIL · ${esc(email)}</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 32% 68%; flex:1; min-height: 240mm;">
+            <div style="background:#f7f5f0; border-right: 1px solid #e2ddd3; padding: 24px 22px;">
+              <div style="margin-bottom: 24px;">
+                <div style="font-size: 9.5pt; font-weight: 700; color:#17181c; letter-spacing: 0.06em; border-bottom: 2px solid #c85a32; padding-bottom: 5px; margin-bottom: 12px;">联系方式</div>
+                <div style="font-size: 9.5pt; color:#334155; line-height: 1.75; word-break: break-all;">
+                  <div style="margin-bottom: 6px;"><strong>电话：</strong>${esc(phone)}</div>
+                  <div><strong>邮箱：</strong>${esc(email)}</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 9.5pt; font-weight: 700; color:#17181c; letter-spacing: 0.06em; border-bottom: 2px solid #2a6f5e; padding-bottom: 5px; margin-bottom: 12px;">技术栈索引</div>
+                <div style="line-height: 1.4;">
+                  ${tagPills}
+                </div>
+              </div>
+            </div>
+
+            <div style="padding: 24px 28px;">
+              <div style="margin-bottom: 24px;">
+                <div style="font-size: 11pt; font-weight: 700; color:#17181c; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 10px; display:flex; align-items:center; gap:8px;">
+                  <span style="display:inline-block; width:4px; height:14px; background:#c85a32; border-radius:2px;"></span>
+                  个人简介
+                </div>
+                <p style="margin:0; font-size: 10pt; line-height: 1.65; color:#2d313b;">${esc(state.introduction)}</p>
+              </div>
+
+              <div>
+                <div style="font-size: 11pt; font-weight: 700; color:#17181c; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 14px; display:flex; align-items:center; gap:8px;">
+                  <span style="display:inline-block; width:4px; height:14px; background:#2a6f5e; border-radius:2px;"></span>
+                  核心能力
+                </div>
+                ${skillsHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrintSheet(name, phone, email) {
+      const markup = buildA4Markup(name, phone, email);
+      document.getElementById('print-sheet-wrapper').innerHTML = markup;
+      document.getElementById('pdf-preview-mount').innerHTML = markup;
+    }
+
+    async function loadLiveFiles() {
+      let loadedLive = false;
+      try {
+        const [infoRes, introRes, skillsRes] = await Promise.all([
+          fetch('./info.json', { cache: 'no-store' }),
+          fetch('./introduction.txt', { cache: 'no-store' }),
+          fetch('./skills.txt', { cache: 'no-store' })
+        ]);
+
+        if (infoRes.ok && introRes.ok && skillsRes.ok) {
+          const infoJson = await infoRes.json();
+          const introText = (await introRes.text()).trim();
+          const skillsText = await skillsRes.text();
+          state.info = infoJson;
+          if (introText) state.introduction = introText;
+          const parsed = parseSkills(skillsText);
+          if (parsed.length > 0) state.skills = parsed;
+          loadedLive = true;
+        }
+      } catch (err) {}
+
+      if (!loadedLive && window.location.protocol === 'file:') {
+        document.getElementById('local-sync-label').classList.remove('hidden');
+      }
+
+      if (state.skills.length === 0) {
+        state.skills = parseSkills(FALLBACK_DATA.skillsRaw);
+      }
+      state.tags = extractTechTags(state.skills);
+      renderAll();
+    }
+
+    document.getElementById('local-file-input').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      let updated = 0;
+      for (const file of files) {
+        const text = await file.text();
+        const lower = file.name.toLowerCase();
+        if (lower === 'info.json') {
+          try { state.info = JSON.parse(text); updated++; } catch (err) {}
+        } else if (lower === 'introduction.txt') {
+          if (text.trim()) { state.introduction = text.trim(); updated++; }
+        } else if (lower === 'skills.txt') {
+          const parsed = parseSkills(text);
+          if (parsed.length > 0) { state.skills = parsed; updated++; }
+        }
+      }
+      if (updated > 0) {
+        state.tags = extractTechTags(state.skills);
+        renderAll();
+        showToast(`已同步 ${updated} 份本地文件`);
+      }
+    });
+
+    // Borderless Precision Mechanical Armillary Sphere (Authentic Astronomical Geometry: Colures + 5 Parallel Rings + Ecliptic Band + Meridian + Horizon, ±45° Clamp, Unclipped Anchor Zoom)
+    function initOrrery() {
+      const canvas = document.getElementById('orrery-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = 440;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const R = 102;
+      const OBLIQ = 0.41; // 23.5 deg axial obliquity
+
+      let yaw = 0.56;
+      let pitch = 0.28;
+      let targetYaw = yaw;
+      let targetPitch = pitch;
+      let zoom = 1.0;
+      let targetZoom = 1.0;
+      let anchorX = cx;
+      let anchorY = cy;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let gearPhase = 0;
+
+      const planets = [
+        { orbit: 21, r: 2.0, angle: 0.4, speed: 0.028, colorVar: '--p-terra' },
+        { orbit: 32, r: 3.1, angle: 2.2, speed: 0.020, colorVar: '--p-ochre' },
+        { orbit: 44, r: 3.7, angle: 4.1, speed: 0.014, colorVar: '--p-cobalt', isEarth: true, moonAngle: 0, moonSpeed: 0.055 },
+        { orbit: 56, r: 2.6, angle: 1.3, speed: 0.010, colorVar: '--p-terra' },
+        { orbit: 71, r: 6.0, angle: 5.1, speed: 0.006, colorVar: '--p-ochre' },
+        { orbit: 86, r: 4.8, angle: 2.9, speed: 0.004, colorVar: '--p-sage', hasRing: true }
+      ];
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * size,
+          y: ((e.clientY - rect.top) / rect.height) * size
+        };
+      }
+
+      function isInsideInstrument(pt) {
+        return Math.hypot(pt.x - cx, pt.y - cy) <= R + 14;
+      }
+
+      canvas.addEventListener('pointermove', e => {
+        if (isDragging) {
+          canvas.style.cursor = 'grabbing';
+          return;
+        }
+        const pt = getCanvasPoint(e);
+        canvas.style.cursor = isInsideInstrument(pt) ? 'grab' : 'default';
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        if (!isDragging) canvas.style.cursor = 'default';
+      });
+
+      canvas.addEventListener('pointerdown', e => {
+        const pt = getCanvasPoint(e);
+        if (!isInsideInstrument(pt)) return;
+        isDragging = true;
+        canvas.style.cursor = 'grabbing';
+        anchorX = pt.x;
+        anchorY = pt.y;
+        targetZoom = 1.42;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetYaw += dx * 0.012;
+        const maxPitch = Math.PI / 4; // ±45° relative to horizon
+        targetPitch = Math.max(-maxPitch, Math.min(maxPitch, targetPitch + dy * 0.012));
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        targetZoom = 1.0;
+        canvas.style.cursor = 'default';
+        if (e && e.pointerId !== undefined) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      function project(x, y, z) {
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+
+        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+
+        const fov = 460;
+        const s = fov / (fov + z2);
+        return { sx: cx + x1 * s, sy: cy + y2 * s, z: z2, s };
+      }
+
+      // Rotate a point in local sphere frame (tiltX around X, spinY around Y, tiltZ around Z)
+      function xform(x, y, z, rx, ry, rz) {
+        // 1. rotate around X
+        const cxR = Math.cos(rx), sxR = Math.sin(rx);
+        const y1 = y * cxR - z * sxR;
+        const z1 = y * sxR + z * cxR;
+        // 2. rotate around Y
+        const cyR = Math.cos(ry), syR = Math.sin(ry);
+        const x2 = x * cyR - z1 * syR;
+        const z2 = x * syR + z1 * cyR;
+        // 3. rotate around Z (axial obliquity)
+        const czR = Math.cos(rz), szR = Math.sin(rz);
+        const x3 = x2 * czR - y1 * szR;
+        const y3 = x2 * szR + y1 * czR;
+        return { x: x3, y: y3, z: z2 };
+      }
+
+      function pushRing(queue, radius, yLocal, rx, ry, rz, width, colFront, colBack, steps = 64, ticks = false, cxOff = 0, cyOff = 0, czOff = 0) {
+        for (let i = 0; i < steps; i++) {
+          const a0 = (i / steps) * Math.PI * 2;
+          const a1 = ((i + 1) / steps) * Math.PI * 2;
+          const t0 = xform(Math.cos(a0) * radius, yLocal, Math.sin(a0) * radius, rx, ry, rz);
+          const t1 = xform(Math.cos(a1) * radius, yLocal, Math.sin(a1) * radius, rx, ry, rz);
+          const p0 = project(cxOff + t0.x, cyOff + t0.y, czOff + t0.z);
+          const p1 = project(cxOff + t1.x, cyOff + t1.y, czOff + t1.z);
+          const depth = (p0.z + p1.z) * 0.5;
+          const front = depth < 0;
+
+          queue.push({
+            depth,
+            draw: () => {
+              ctx.strokeStyle = front ? colFront : colBack;
+              ctx.lineWidth = width * ((p0.s + p1.s) * 0.5);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(p0.sx, p0.sy);
+              ctx.lineTo(p1.sx, p1.sy);
+              ctx.stroke();
+
+              if (ticks && i % 2 === 0) {
+                const tickLen = i % 8 === 0 ? 5.2 : 2.6;
+                const tt = xform(Math.cos(a0) * (radius - tickLen), yLocal, Math.sin(a0) * (radius - tickLen), rx, ry, rz);
+                const pt = project(cxOff + tt.x, cyOff + tt.y, czOff + tt.z);
+                ctx.strokeStyle = front ? colFront : colBack;
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                ctx.moveTo(p0.sx, p0.sy);
+                ctx.lineTo(pt.sx, pt.sy);
+                ctx.stroke();
+              }
+            }
+          });
+        }
+      }
+
+      function pushGearWheel(queue, gx, gy, gz, radius, teeth, phase, colFront, colBack) {
+        const steps = teeth * 2;
+        for (let i = 0; i < steps; i++) {
+          const a0 = (i / steps) * Math.PI * 2 + phase;
+          const a1 = ((i + 1) / steps) * Math.PI * 2 + phase;
+          const r0 = i % 2 === 0 ? radius : radius - 2.8;
+          const r1 = (i + 1) % 2 === 0 ? radius : radius - 2.8;
+          const p0 = project(gx + Math.cos(a0) * r0, gy, gz + Math.sin(a0) * r0);
+          const p1 = project(gx + Math.cos(a1) * r1, gy, gz + Math.sin(a1) * r1);
+          const depth = (p0.z + p1.z) * 0.5;
+          queue.push({
+            depth,
+            draw: () => {
+              ctx.strokeStyle = depth < 0 ? colFront : colBack;
+              ctx.lineWidth = 1.1 * p0.s;
+              ctx.beginPath();
+              ctx.moveTo(p0.sx, p0.sy);
+              ctx.lineTo(p1.sx, p1.sy);
+              ctx.stroke();
+            }
+          });
+        }
+      }
+
+      function pushStrut(queue, x0, y0, z0, x1, y1, z1, color, width = 1.0) {
+        const p0 = project(x0, y0, z0);
+        const p1 = project(x1, y1, z1);
+        queue.push({
+          depth: (p0.z + p1.z) * 0.5,
+          draw: () => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width * ((p0.s + p1.s) * 0.5);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p0.sx, p0.sy);
+            ctx.lineTo(p1.sx, p1.sy);
+            ctx.stroke();
+          }
+        });
+      }
+
+      function pushJoint(queue, x, y, z, r, fillCol, strokeCol) {
+        const p = project(x, y, z);
+        queue.push({
+          depth: p.z,
+          draw: () => {
+            ctx.fillStyle = fillCol;
+            ctx.strokeStyle = strokeCol;
+            ctx.lineWidth = 1.0 * p.s;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, r * p.s, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+      }
+
+      function draw() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, size, size);
+
+        yaw += (targetYaw - yaw) * 0.16;
+        pitch += (targetPitch - pitch) * 0.16;
+        zoom += (targetZoom - zoom) * 0.15;
+
+        if (zoom > 1.001) {
+          ctx.translate(anchorX, anchorY);
+          ctx.scale(zoom, zoom);
+          ctx.translate(-anchorX, -anchorY);
+        }
+
+        const styles = getComputedStyle(document.documentElement);
+        const colPrimary = styles.getPropertyValue('--text-primary').trim();
+        const colSurface = styles.getPropertyValue('--bg-surface').trim();
+        const colCobalt = styles.getPropertyValue('--p-cobalt').trim();
+        const colSage = styles.getPropertyValue('--p-sage').trim();
+        const colTerra = styles.getPropertyValue('--p-terra').trim();
+        const colOchre = styles.getPropertyValue('--p-ochre').trim();
+
+        const dimLine = 'rgba(130, 140, 165, 0.25)';
+        const midLine = 'rgba(130, 140, 165, 0.54)';
+
+        gearPhase += 0.012;
+
+        const queue = [];
+
+        // 1. Outer Meridian Ring (vertical great circle holding the tilted polar axis)
+        pushRing(queue, R + 4, 0, Math.PI / 2, 0, 0, 1.9, colPrimary, dimLine, 64, true);
+
+        // 2. Wide Horizontal Horizon / Zodiacal Band (y = 0, double-rail with degree ticks)
+        pushRing(queue, R + 7, 0, 0, 0, 0, 1.7, colCobalt, dimLine, 64, true);
+        pushRing(queue, R - 4, 0, 0, 0, 0, 1.1, colCobalt, dimLine, 64, false);
+
+        // 3. Inner Armillary Sphere Cage tilted by 23.5° (OBLIQ):
+        //    - 2 Orthogonal Colures (Equinoctial & Solstitial Colures)
+        pushRing(queue, R - 3, 0, Math.PI / 2, 0, OBLIQ, 1.35, midLine, dimLine, 56, false);
+        pushRing(queue, R - 3, 0, Math.PI / 2, Math.PI / 2, OBLIQ, 1.35, midLine, dimLine, 56, false);
+
+        //    - 5 Parallel Latitude Rings perpendicular to the tilted polar axis:
+        //      (a) Celestial Equator
+        pushRing(queue, R - 3, 0, 0, 0, OBLIQ, 1.25, midLine, dimLine, 56, false);
+        //      (b) Tropics of Cancer & Capricorn (±23.5°)
+        const tropicY = (R - 3) * Math.sin(OBLIQ);
+        const tropicR = (R - 3) * Math.cos(OBLIQ);
+        pushRing(queue, tropicR, -tropicY, 0, 0, OBLIQ, 1.0, midLine, dimLine, 48, false);
+        pushRing(queue, tropicR, tropicY, 0, 0, OBLIQ, 1.0, midLine, dimLine, 48, false);
+        //      (c) Arctic & Antarctic Polar Circles (±66.5°)
+        const polarY = (R - 3) * Math.sin(1.16);
+        const polarR = (R - 3) * Math.cos(1.16);
+        pushRing(queue, polarR, -polarY, 0, 0, OBLIQ, 0.9, midLine, dimLine, 36, false);
+        pushRing(queue, polarR, polarY, 0, 0, OBLIQ, 0.9, midLine, dimLine, 36, false);
+
+        // 4. Tilted Celestial Polar Axis Shaft & Pivot Bearings
+        const poleN = xform(0, -(R + 4), 0, 0, 0, OBLIQ);
+        const poleS = xform(0, (R + 4), 0, 0, 0, OBLIQ);
+        pushStrut(queue, poleN.x, poleN.y, poleN.z, poleS.x, poleS.y, poleS.z, midLine, 1.3);
+        pushJoint(queue, poleN.x, poleN.y, poleN.z, 3.8, colSurface, colPrimary);
+        pushJoint(queue, poleS.x, poleS.y, poleS.z, 3.4, colSurface, colPrimary);
+
+        // 5. Suspended Lower Graduated Dial Plate & Meshed Gear Hub (y = +42, no base)
+        const dialY = 42;
+        pushRing(queue, 66, 0, 0, 0, 0, 1.2, colCobalt, dimLine, 48, true, 0, dialY, 0);
+        pushGearWheel(queue, 0, dialY, 0, 22, 16, gearPhase, colCobalt, dimLine);
+        pushGearWheel(queue, 0, dialY + 5, 0, 13, 10, -gearPhase * 1.6, colSage, dimLine);
+        pushStrut(queue, 0, 0, 0, 0, dialY + 6, 0, midLine, 1.4);
+
+        // 6. Stationary Central Sun
+        const sunP = project(0, 0, 0);
+        queue.push({
+          depth: sunP.z,
+          draw: () => {
+            const sr = 9.2 * sunP.s;
+            const g = ctx.createRadialGradient(sunP.sx, sunP.sy, sr * 0.15, sunP.sx, sunP.sy, sr * 1.75);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.38, colOchre);
+            g.addColorStop(1, 'transparent');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(sunP.sx, sunP.sy, sr * 1.75, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = colOchre;
+            ctx.beginPath();
+            ctx.arc(sunP.sx, sunP.sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // 7. Inner 6-Planet Mechanical Orrery
+        planets.forEach((p, idx) => {
+          p.angle += p.speed;
+          const px = Math.cos(p.angle) * p.orbit;
+          const pz = Math.sin(p.angle) * p.orbit;
+          const pColor = styles.getPropertyValue(p.colorVar).trim();
+
+          pushRing(queue, p.orbit, 0, 0, 0, 0, 0.7, 'rgba(130, 140, 165, 0.34)', 'rgba(130, 140, 165, 0.15)', 44, false);
+
+          const armY = dialY - (idx % 3) * 4;
+          pushStrut(queue, 0, armY, 0, px, armY, pz, dimLine, 0.85);
+          pushStrut(queue, px, armY, pz, px, 0, pz, dimLine, 0.85);
+
+          const pProj = project(px, 0, pz);
+          queue.push({
+            depth: pProj.z,
+            draw: () => {
+              const pr = p.r * pProj.s;
+              if (p.hasRing) {
+                ctx.save();
+                ctx.strokeStyle = pColor;
+                ctx.globalAlpha = 0.65;
+                ctx.lineWidth = 1.4 * pProj.s;
+                ctx.beginPath();
+                ctx.ellipse(pProj.sx, pProj.sy, pr * 2.1, pr * 0.68, -0.32, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              ctx.fillStyle = pColor;
+              ctx.strokeStyle = colPrimary;
+              ctx.lineWidth = 0.85 * pProj.s;
+              ctx.beginPath();
+              ctx.arc(pProj.sx, pProj.sy, pr, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              if (p.isEarth) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(pProj.sx, pProj.sy, pr, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+                ctx.lineWidth = 0.6;
+                ctx.beginPath();
+                ctx.ellipse(pProj.sx, pProj.sy, pr * 0.45, pr, 0.15, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          });
+
+          if (p.isEarth) {
+            p.moonAngle += p.moonSpeed;
+            const moonDist = 10.5;
+            const mx = px + Math.cos(p.moonAngle) * moonDist;
+            const mz = pz + Math.sin(p.moonAngle) * moonDist;
+            pushRing(queue, moonDist, 0, 0.08, 0, 0, 0.65, midLine, dimLine, 24, false, px, 0, pz);
+            pushStrut(queue, px, 0, pz, mx, 0, mz, dimLine, 0.7);
+            pushJoint(queue, mx, 0, mz, 1.3, colSage, colPrimary);
+          }
+        });
+
+        queue.sort((a, b) => b.depth - a.depth);
+        queue.forEach(item => item.draw());
+
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    // 5-Mode Full-Viewport Interactive Background (Random on load, cursor illumination on all modes)
+    function initBackgroundCanvas() {
+      const canvas = document.getElementById('ambient-canvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0;
+      let particles = [];
+      let stars = [];
+      let ripples = [];
+      let tick = 0;
+
+      const MODES = [
+        { id: 'constellation', label: '浮游粒子', iconId: 'bg-icon-constellation' },
+        { id: 'matrix',        label: '矩阵点阵', iconId: 'bg-icon-matrix' },
+        { id: 'flow',          label: '流体波场', iconId: 'bg-icon-flow' },
+        { id: 'hexgrid',       label: '几何晶格', iconId: 'bg-icon-hexgrid' }
+      ];
+      let modeIdx = Math.floor(Math.random() * MODES.length);
+      const mouse = { x: -9999, y: -9999, active: false };
+      const spacing = 36;
+
+      function syncBgIcon() {
+        const current = MODES[modeIdx];
+        MODES.forEach(m => {
+          const el = document.getElementById(m.iconId);
+          if (el) el.classList.toggle('hidden', m.id !== current.id);
+        });
+      }
+
+      document.getElementById('bg-style-btn').addEventListener('click', () => {
+        modeIdx = (modeIdx + 1) % MODES.length;
+        syncBgIcon();
+        showToast(`背景样式：${MODES[modeIdx].label}`);
+      });
+      window.__toggleBgStyle = () => document.getElementById('bg-style-btn').click();
+      syncBgIcon();
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width || window.innerWidth;
+        height = rect.height || window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(82, Math.max(36, Math.floor((width * height) / 15000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.4 + 1.0
+        }));
+      }
+
+      function updateFocus(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+          mouse.x = x;
+          mouse.y = y;
+          mouse.active = true;
+        } else {
+          clearFocus();
+        }
+      }
+
+      function clearFocus() {
+        mouse.active = false;
+        mouse.x = -9999;
+        mouse.y = -9999;
+      }
+
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        updateFocus(e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', clearFocus);
+      window.addEventListener('blur', clearFocus);
+
+      window.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length > 0) {
+          updateFocus(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', e => {
+        if (e.touches && e.touches.length > 0) {
+          updateFocus(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', clearFocus, { passive: true });
+      window.addEventListener('touchcancel', clearFocus, { passive: true });
+
+      window.addEventListener('click', e => {
+        const rect = canvas.getBoundingClientRect();
+        ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 8, alpha: 0.5 });
+      });
+
+      function draw() {
+        tick += 0.018;
+        ctx.clearRect(0, 0, width, height);
+        const styles = getComputedStyle(document.documentElement);
+        const dotColor = styles.getPropertyValue('--canvas-dot').trim();
+        const activeColor = styles.getPropertyValue('--canvas-active').trim();
+        const lineColor = styles.getPropertyValue('--canvas-line').trim();
+        const mode = MODES[modeIdx].id;
+
+        if (mode === 'constellation') {
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            const distM = mouse.active ? Math.hypot(mouse.x - p.x, mouse.y - p.y) : 9999;
+            if (distM < 170 && distM > 1) {
+              p.x += ((mouse.x - p.x) / distM) * 0.42;
+              p.y += ((mouse.y - p.y) / distM) * 0.42;
+            }
+
+            if (distM < 160) {
+              const factor = 1 - distM / 160;
+              ctx.fillStyle = activeColor;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r + factor * 2.2, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = factor * 1.3;
+              ctx.beginPath();
+              ctx.moveTo(mouse.x, mouse.y);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = dotColor;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const dist = Math.hypot(p.x - q.x, p.y - q.y);
+              if (dist < 130) {
+                ctx.strokeStyle = lineColor;
+                ctx.lineWidth = (1 - dist / 130) * 0.95;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+          }
+        } else if (mode === 'matrix') {
+          const cols = Math.ceil(width / spacing) + 1;
+          const rows = Math.ceil(height / spacing) + 1;
+          const nearPoints = [];
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = c * spacing;
+              const y = r * spacing;
+              const dist = mouse.active ? Math.hypot(mouse.x - x, mouse.y - y) : 9999;
+
+              if (dist < 155) {
+                const factor = 1 - dist / 155;
+                ctx.fillStyle = activeColor;
+                ctx.beginPath();
+                ctx.arc(x, y, 1.3 + factor * 2.1, 0, Math.PI * 2);
+                ctx.fill();
+                nearPoints.push({ x, y });
+              } else {
+                ctx.fillStyle = dotColor;
+                ctx.beginPath();
+                ctx.arc(x, y, 1.05, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          if (mouse.active && nearPoints.length > 0) {
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 0.9;
+            for (let i = 0; i < nearPoints.length; i++) {
+              const p = nearPoints[i];
+              ctx.beginPath();
+              ctx.moveTo(mouse.x, mouse.y);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+            }
+          }
+        } else if (mode === 'flow') {
+          // Organic undulating wave field with bright cursor crest
+          const rowGap = 42;
+          const colStep = 26;
+          for (let baseY = 24; baseY < height; baseY += rowGap) {
+            ctx.beginPath();
+            for (let x = 0; x <= width + colStep; x += colStep) {
+              const wave = Math.sin(x * 0.008 + tick + baseY * 0.015) * 10;
+              let y = baseY + wave;
+              const dist = mouse.active ? Math.hypot(mouse.x - x, mouse.y - y) : 9999;
+              if (dist < 160) {
+                const f = 1 - dist / 160;
+                y -= f * 18;
+                ctx.fillStyle = activeColor;
+                ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+              }
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+          }
+        } else if (mode === 'hexgrid') {
+          // Geometric staggered hexagonal lattice illuminated by cursor
+          const hexW = 46;
+          const hexH = 40;
+          const rows = Math.ceil(height / hexH) + 2;
+          const cols = Math.ceil(width / hexW) + 2;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = c * hexW + (r % 2 ? hexW * 0.5 : 0);
+              const y = r * hexH;
+              const dist = mouse.active ? Math.hypot(mouse.x - x, mouse.y - y) : 9999;
+              if (dist < 165) {
+                const f = 1 - dist / 165;
+                ctx.strokeStyle = activeColor;
+                ctx.globalAlpha = 0.25 + f * 0.65;
+                ctx.lineWidth = 0.8 + f * 0.9;
+                const rad = 11 + f * 4;
+                ctx.beginPath();
+                for (let k = 0; k < 6; k++) {
+                  const a = (k * Math.PI) / 3;
+                  const hx = x + Math.cos(a) * rad;
+                  const hy = y + Math.sin(a) * rad;
+                  if (k === 0) ctx.moveTo(hx, hy);
+                  else ctx.lineTo(hx, hy);
+                }
+                ctx.closePath();
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+              } else {
+                ctx.fillStyle = dotColor;
+                ctx.beginPath();
+                ctx.arc(x, y, 1.0, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.r += 3.5;
+          r.alpha -= 0.025;
+          if (r.alpha <= 0) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = activeColor;
+          ctx.globalAlpha = r.alpha;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(draw);
+    }
+
+    // Global card spotlight (mouse & active touch only, clears on leave/release)
+    function updateCardSpots(clientX, clientY) {
+      document.querySelectorAll('.poster-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${clientX - rect.left}px`);
+        card.style.setProperty('--my', `${clientY - rect.top}px`);
+      });
+    }
+    function clearCardSpots() {
+      document.querySelectorAll('.poster-card').forEach(card => {
+        card.style.setProperty('--mx', '-9999px');
+        card.style.setProperty('--my', '-9999px');
+      });
+    }
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      updateCardSpots(e.clientX, e.clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (e.touches && e.touches.length > 0) {
+        updateCardSpots(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    document.addEventListener('mouseleave', clearCardSpots);
+    window.addEventListener('blur', clearCardSpots);
+    window.addEventListener('touchend', clearCardSpots, { passive: true });
+    window.addEventListener('touchcancel', clearCardSpots, { passive: true });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    function copyToClipboard(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`已复制${label}`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已复制${label}`);
+      } catch (e) {
+        showToast('请手动复制内容');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('resume_theme_v6', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    try {
+      const saved = localStorage.getItem('resume_theme_v6');
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+
+    document.getElementById('theme-btn').addEventListener('click', toggleTheme);
+    document.getElementById('copy-phone-btn').addEventListener('click', () => copyToClipboard(String(state.info.Phone || ''), '联系电话'));
+    document.getElementById('contact-phone-btn').addEventListener('click', () => copyToClipboard(String(state.info.Phone || ''), '联系电话'));
+    document.getElementById('copy-email-btn').addEventListener('click', () => copyToClipboard(state.info['E-mail'] || '', '电子邮箱'));
+    document.getElementById('copy-all-btn').addEventListener('click', () => {
+      copyToClipboard(`姓名: ${state.info.Name || ''} | 电话: ${state.info.Phone || ''} | 邮箱: ${state.info['E-mail'] || ''}`, '全部联系方式');
+    });
+
+    document.getElementById('skill-search').addEventListener('input', e => {
+      state.activeFilter = e.target.value;
+      syncFilterUI();
+    });
+    document.getElementById('clear-filter-btn').addEventListener('click', () => {
+      state.activeFilter = '';
+      document.getElementById('skill-search').value = '';
+      syncFilterUI();
+    });
+    document.getElementById('reset-empty-btn').addEventListener('click', () => {
+      state.activeFilter = '';
+      document.getElementById('skill-search').value = '';
+      syncFilterUI();
+    });
+
+
+
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdInput = document.getElementById('cmd-input');
+    let cmdActiveIdx = 0;
+
+    function getVisibleCmdItems() {
+      return Array.from(document.querySelectorAll('.cmd-item')).filter(el => !el.classList.contains('hidden'));
+    }
+
+    function highlightCmdItem() {
+      const items = getVisibleCmdItems();
+      document.querySelectorAll('.cmd-item').forEach(el => el.classList.remove('bg-[var(--bg-elevated)]'));
+      if (items.length > 0) {
+        cmdActiveIdx = ((cmdActiveIdx % items.length) + items.length) % items.length;
+        items[cmdActiveIdx].classList.add('bg-[var(--bg-elevated)]');
+      } else {
+        cmdActiveIdx = 0;
+      }
+    }
+
+    function openCmd() {
+      cmdModal.classList.remove('hidden');
+      cmdInput.value = '';
+      cmdActiveIdx = 0;
+      document.querySelectorAll('.cmd-item').forEach(item => item.classList.remove('hidden'));
+      highlightCmdItem();
+      setTimeout(() => cmdInput.focus(), 30);
+    }
+    function closeCmd() { cmdModal.classList.add('hidden'); }
+    document.getElementById('cmd-btn').addEventListener('click', openCmd);
+    document.getElementById('cmd-close').addEventListener('click', closeCmd);
+    cmdModal.addEventListener('click', e => { if (e.target === cmdModal) closeCmd(); });
+    cmdInput.addEventListener('input', e => {
+      const term = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.cmd-item').forEach(item => {
+        item.classList.toggle('hidden', term && !item.textContent.toLowerCase().includes(term));
+      });
+      cmdActiveIdx = 0;
+      highlightCmdItem();
+    });
+    cmdInput.addEventListener('keydown', e => {
+      const items = getVisibleCmdItems();
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdActiveIdx++;
+        highlightCmdItem();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdActiveIdx--;
+        highlightCmdItem();
+      } else if (e.key === 'Enter' && items.length > 0) {
+        e.preventDefault();
+        items[cmdActiveIdx].click();
+      }
+    });
+
+    document.querySelectorAll('.cmd-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-cmd');
+        closeCmd();
+        if (action === 'jump-about') document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        if (action === 'jump-skills') document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+        if (action === 'jump-contact') document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        if (action === 'toggle-bg' && window.__toggleBgStyle) window.__toggleBgStyle();
+        if (action === 'toggle-theme') toggleTheme();
+        if (action === 'export-pdf') openPdfPreview();
+      });
+    });
+
+    const pdfModal = document.getElementById('pdf-modal');
+    function openPdfPreview() { pdfModal.classList.remove('hidden'); }
+    document.getElementById('pdf-preview-btn').addEventListener('click', openPdfPreview);
+    document.getElementById('close-pdf-modal').addEventListener('click', () => pdfModal.classList.add('hidden'));
+    document.getElementById('do-print-btn').addEventListener('click', () => {
+      pdfModal.classList.add('hidden');
+      setTimeout(() => window.print(), 100);
+    });
+
+    window.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal.classList.contains('hidden') ? openCmd() : closeCmd();
+      } else if (e.key === 'Escape') {
+        closeCmd();
+        pdfModal.classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      document.getElementById('scroll-bar').style.transform = `scaleX(${p})`;
+    }, { passive: true });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--reveal-y', rect.top < window.innerHeight * 0.45 ? '-80px' : '80px');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+          // Reset off-screen offset based on which edge the module exited from
+          const exitTop = entry.boundingClientRect.top < 0;
+          entry.target.style.setProperty('--reveal-y', exitTop ? '-80px' : '80px');
+        }
+      });
+    }, { threshold: 0.04 });
+    revealEls.forEach(el => observer.observe(el));
+
+    if (window.lucide) lucide.createIcons();
+    loadLiveFiles();
+    initOrrery();
+    initBackgroundCanvas();
+  </script>
+</body>
+</html>
