@@ -590,7 +590,7 @@
       const email = state.info['E-mail'] || state.info.email || state.info.Email || '';
       const heroLead = state.info.Title || state.info.title || state.skills[0] || state.introduction;
 
-      document.title = `${name} — 个人履历`;
+      document.title = `${name} - 个人履历`;
       document.getElementById('hero-name').textContent = name;
       document.getElementById('hero-summary').textContent = heroLead;
       document.getElementById('about-text').textContent = state.introduction;
